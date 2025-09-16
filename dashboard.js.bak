@@ -1,0 +1,215 @@
+document.addEventListener('DOMContentLoaded', function() {
+    // Class Selection
+    const classButtons = document.querySelectorAll('.class-btn');
+    classButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            classButtons.forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+        });
+    });
+
+    // Subject Selection
+    const subjectButtons = document.querySelectorAll('.subject-btn');
+    subjectButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+            subjectButtons.forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            
+            // Update the subject header
+            const subjectIcon = button.querySelector('.subject-icon').cloneNode(true);
+            const subjectName = button.querySelector('span').textContent;
+            const subjectProgress = button.querySelector('.progress').style.width;
+            
+            document.querySelector('.subject-info h2').innerHTML = '';
+            document.querySelector('.subject-info h2').appendChild(subjectIcon);
+            document.querySelector('.subject-info h2').appendChild(document.createTextNode(subjectName));
+            
+            // Calculate chapter number based on progress
+            const progressPercent = parseInt(subjectProgress);
+            const totalChapters = 12;
+            const currentChapter = Math.ceil((progressPercent * totalChapters) / 100);
+            document.querySelector('.subject-progress').textContent = 
+                `Chapter ${currentChapter} of ${totalChapters} • ${progressPercent}% Complete`;
+        });
+    });
+
+    // Chapter Navigation
+    const prevButton = document.querySelector('.chapter-navigation button:first-child');
+    const nextButton = document.querySelector('.chapter-navigation button:last-child');
+    let currentChapterIndex = 1;
+    const totalChapters = 12;
+
+    prevButton.addEventListener('click', () => {
+        if (currentChapterIndex > 1) {
+            currentChapterIndex--;
+            updateChapterNavigation();
+        }
+    });
+
+    nextButton.addEventListener('click', () => {
+        if (currentChapterIndex < totalChapters) {
+            currentChapterIndex++;
+            updateChapterNavigation();
+        }
+    });
+
+    function updateChapterNavigation() {
+        prevButton.disabled = currentChapterIndex === 1;
+        nextButton.disabled = currentChapterIndex === totalChapters;
+        document.querySelector('.subject-progress').textContent = 
+            `Chapter ${currentChapterIndex} of ${totalChapters} • ${Math.floor((currentChapterIndex / totalChapters) * 100)}% Complete`;
+    }
+
+    // Mobile Navigation Toggle
+    function setupMobileNav() {
+        const gameNav = document.querySelector('.game-nav');
+        
+        // Create mobile toggle button
+        const toggleButton = document.createElement('button');
+        toggleButton.className = 'mobile-nav-toggle';
+        toggleButton.innerHTML = '<i class="bi bi-list"></i>';
+        document.querySelector('.game-content').insertAdjacentElement('afterbegin', toggleButton);
+
+        // Add toggle functionality
+        toggleButton.addEventListener('click', () => {
+            gameNav.classList.toggle('active');
+        });
+
+        // Close nav when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!gameNav.contains(e.target) && !toggleButton.contains(e.target)) {
+                gameNav.classList.remove('active');
+            }
+        });
+    }
+
+    // Initialize mobile navigation if screen width is below 1024px
+    if (window.innerWidth < 1024) {
+        setupMobileNav();
+    }
+
+    // Update on resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth < 1024) {
+            if (!document.querySelector('.mobile-nav-toggle')) {
+                setupMobileNav();
+            }
+        } else {
+            const toggle = document.querySelector('.mobile-nav-toggle');
+            if (toggle) {
+                toggle.remove();
+            }
+            document.querySelector('.game-nav').classList.remove('active');
+        }
+    });
+
+    // Add mobile toggle button styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .mobile-nav-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: var(--surface-color);
+            border: none;
+            padding: 0.5rem;
+            font-size: 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-nav-toggle {
+                display: block;
+            }
+
+            .game-content {
+                padding-top: 4rem !important;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Simulate XP gain on continue/review button clicks
+    const actionButtons = document.querySelectorAll('.continue-btn');
+    const xpProgress = document.querySelector('.xp-progress');
+    const xpText = document.querySelector('.xp-text');
+    const levelBadge = document.querySelector('.level-badge');
+    
+    let currentXP = 750;
+    const xpPerLevel = 1000;
+    let currentLevel = 5;
+
+    actionButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            if (button.textContent === 'Review') {
+                currentXP += 25; // Less XP for reviewing
+            } else {
+                currentXP += 50; // More XP for new content
+            }
+
+            // Level up if XP exceeds threshold
+            if (currentXP >= xpPerLevel) {
+                currentLevel++;
+                currentXP = currentXP - xpPerLevel;
+                levelBadge.textContent = `Level ${currentLevel}`;
+                
+                // Show level up animation/notification
+                const levelUpNotif = document.createElement('div');
+                levelUpNotif.className = 'level-up-notification';
+                levelUpNotif.textContent = '🎉 Level Up!';
+                document.body.appendChild(levelUpNotif);
+
+                setTimeout(() => {
+                    levelUpNotif.remove();
+                }, 3000);
+            }
+
+            // Update XP bar
+            xpProgress.style.width = `${(currentXP / xpPerLevel) * 100}%`;
+            xpText.textContent = `${currentXP}/${xpPerLevel} XP`;
+        });
+    });
+
+    // Add level up notification styles
+    const levelUpStyle = document.createElement('style');
+    levelUpStyle.textContent = `
+        .level-up-notification {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            animation: slideDown 0.3s ease-out, fadeOut 0.3s ease-in 2.7s;
+            z-index: 1002;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translate(-50%, -100%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(levelUpStyle);
+});

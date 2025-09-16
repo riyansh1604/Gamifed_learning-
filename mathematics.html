@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics Learning</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .math-content {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .topic-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .topic-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .practice-btn {
+            background: linear-gradient(45deg, #FF69B4, #87CEEB);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.3s ease;
+            width: 100%;
+        }
+
+        .practice-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #FF69B4, #87CEEB);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .progress-info {
+            margin: 10px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="math-content">
+        <button class="back-btn" onclick="window.location.href='dashboard.html'">← Back to Dashboard</button>
+        
+        <h1>Mathematics Learning 🔢</h1>
+        <p>Continue your journey in mathematics with these interactive topics!</p>
+
+        <div class="topic-list">
+            <div class="topic-card">
+                <div class="topic-icon">➗</div>
+                <h3>Division Tables</h3>
+                <p>Master division with interactive practice</p>
+                <div class="progress-info">Progress: 60%</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 60%"></div>
+                </div>
+                <button class="practice-btn" onclick="startPractice('division')">Practice Now</button>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-icon">✖️</div>
+                <h3>Multiplication</h3>
+                <p>Fun with multiplication tables</p>
+                <div class="progress-info">Progress: 45%</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 45%"></div>
+                </div>
+                <button class="practice-btn" onclick="startPractice('multiplication')">Practice Now</button>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-icon">➕</div>
+                <h3>Addition</h3>
+                <p>Quick addition challenges</p>
+                <div class="progress-info">Progress: 80%</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 80%"></div>
+                </div>
+                <button class="practice-btn" onclick="startPractice('addition')">Practice Now</button>
+            </div>
+
+            <div class="topic-card">
+                <div class="topic-icon">➖</div>
+                <h3>Subtraction</h3>
+                <p>Master subtraction skills</p>
+                <div class="progress-info">Progress: 70%</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 70%"></div>
+                </div>
+                <button class="practice-btn" onclick="startPractice('subtraction')">Practice Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startPractice(topic) {
+            // Add practice functionality here
+            alert(`Starting ${topic} practice! This feature will be implemented soon.`);
+        }
+    </script>
+</body>
+</html>

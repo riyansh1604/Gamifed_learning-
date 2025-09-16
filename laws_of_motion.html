@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laws of Motion - Science</title>
+    <script src="translations.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .topic-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .topic-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin: 0 auto;
+        }
+
+        .topic-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .topic-card {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .topic-card h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .topic-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .learn-more-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .learn-more-btn:hover {
+            background-color: #45a049;
+        }
+
+        .progress-section {
+            margin-top: 2rem;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 0.5rem;
+            background-color: #e0e0e0;
+            border-radius: 0.25rem;
+            margin-top: 1rem;
+        }
+
+        .progress-bar .progress {
+            width: 25%;
+            height: 100%;
+            background-color: #4CAF50;
+            border-radius: 0.25rem;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="topic-container">
+        <div class="topic-header">
+            <a href="dashboard.html" class="back-button">
+                <i class="bi bi-arrow-left"></i>
+                <span id="backButton">Back to Dashboard</span>
+            </a>
+            <h1 class="topic-title" id="pageTitle">Laws of Motion</h1>
+        </div>
+
+        <div class="progress-section">
+            <h3 id="progressTitle">Your Progress</h3>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+
+        <div class="topic-content" id="topicContent">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get the selected language from localStorage or default to 'en'
+            let currentLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            document.documentElement.lang = currentLanguage;
+
+            const topics = [
+                'firstLaw', 'inertiaAndMass', 'netForce', 'secondLaw',
+                'momentum', 'thirdLaw', 'conservationMomentum1', 'conservationMomentum2'
+            ];
+
+            // Update the content based on the selected language
+            function updateContent(lang) {
+                currentLanguage = lang;
+                const texts = window.translations[currentLanguage].lawsOfMotion;
+                
+                // Update header content
+                document.getElementById('backButton').textContent = texts.backButton;
+                document.getElementById('pageTitle').textContent = texts.title;
+                document.getElementById('progressTitle').textContent = texts.progress.title;
+
+                // Update topic cards
+                const topicContent = document.getElementById('topicContent');
+                topicContent.innerHTML = topics.map(topic => `
+                    <div class="topic-card">
+                        <h3>${texts.topics[topic].title}</h3>
+                        <p>${texts.topics[topic].description}</p>
+                        <a href="${topic === 'firstLaw' ? 'newtons_first_law.html' : '#'}" class="learn-more-btn">
+                            ${texts.startLearning}
+                        </a>
+                    </div>
+                `).join('');
+            }
+
+            // Initial update
+            updateContent(currentLanguage);
+
+            // Function to check for language changes
+            function checkLanguage() {
+                const newLanguage = localStorage.getItem('selectedLanguage');
+                if (newLanguage && newLanguage !== currentLanguage) {
+                    document.documentElement.lang = newLanguage;
+                    updateContent(newLanguage);
+                }
+            }
+
+            // Check for language changes every second
+            setInterval(checkLanguage, 1000);
+        });
+    </script>
+    </div>
+</body>
+</html>

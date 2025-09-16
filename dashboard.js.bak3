@@ -1,0 +1,247 @@
+document.addEventListener('DOMContentLoaded', function() {
+    const subjectButtons = document.querySelectorAll('.class-btn');
+    const subjectHeader = document.querySelector('.subject-header .subject-info h2');
+    const subjectProgress = document.querySelector('.subject-progress');
+    const learningPath = document.querySelector('.learning-path');
+
+    // Subject content mapping
+    const subjectContent = {
+        mathematics: {
+            icon: 'bi-calculator',
+            title: 'Mathematics',
+            progress: 'Chapter 4 of 12 • 75% Complete',
+            currentChapter: 'Trigonometry',
+            chapters: [
+                {
+                    title: 'Introduction to Trigonometry',
+                    duration: '15 mins',
+                    xp: '100 XP',
+                    progress: 100,
+                    status: 'completed'
+                },
+                {
+                    title: 'Trigonometric Ratios',
+                    duration: '20 mins',
+                    xp: '150 XP',
+                    progress: 75,
+                    status: 'in-progress'
+                },
+                {
+                    title: 'Trigonometric Functions',
+                    duration: '25 mins',
+                    xp: '200 XP',
+                    progress: 0,
+                    status: 'locked'
+                }
+            ]
+        },
+        science: {
+            icon: 'bi-radioactive',
+            title: 'Science',
+            progress: 'Chapter 2 of 10 • 45% Complete',
+            currentChapter: 'Energy and Motion',
+            chapters: [
+                {
+                    title: 'Types of Energy',
+                    duration: '20 mins',
+                    xp: '100 XP',
+                    progress: 100,
+                    status: 'completed'
+                },
+                {
+                    title: 'Motion and Forces',
+                    duration: '25 mins',
+                    xp: '150 XP',
+                    progress: 30,
+                    status: 'in-progress'
+                },
+                {
+                    title: 'Conservation of Energy',
+                    duration: '30 mins',
+                    xp: '200 XP',
+                    progress: 0,
+                    status: 'locked'
+                }
+            ]
+        },
+        computer: {
+            icon: 'bi-laptop',
+            title: 'Computer',
+            progress: 'Chapter 3 of 8 • 60% Complete',
+            currentChapter: 'Programming Basics',
+            chapters: [
+                {
+                    title: 'Introduction to Programming',
+                    duration: '25 mins',
+                    xp: '120 XP',
+                    progress: 100,
+                    status: 'completed'
+                },
+                {
+                    title: 'Variables and Data Types',
+                    duration: '30 mins',
+                    xp: '160 XP',
+                    progress: 50,
+                    status: 'in-progress'
+                },
+                {
+                    title: 'Control Structures',
+                    duration: '35 mins',
+                    xp: '180 XP',
+                    progress: 0,
+                    status: 'locked'
+                }
+            ]
+        },
+        english: {
+            icon: 'bi-journal-text',
+            title: 'English',
+            progress: 'Chapter 5 of 15 • 35% Complete',
+            currentChapter: 'Grammar and Composition',
+            chapters: [
+                {
+                    title: 'Parts of Speech',
+                    duration: '20 mins',
+                    xp: '90 XP',
+                    progress: 100,
+                    status: 'completed'
+                },
+                {
+                    title: 'Sentence Structure',
+                    duration: '25 mins',
+                    xp: '140 XP',
+                    progress: 40,
+                    status: 'in-progress'
+                },
+                {
+                    title: 'Paragraph Writing',
+                    duration: '30 mins',
+                    xp: '170 XP',
+                    progress: 0,
+                    status: 'locked'
+                }
+            ]
+        },
+        hindi: {
+            icon: 'bi-chat-quote',
+            title: 'हिंदी',
+            progress: 'Chapter 3 of 10 • 55% Complete',
+            currentChapter: 'व्याकरण',
+            chapters: [
+                {
+                    title: 'संज्ञा',
+                    duration: '20 mins',
+                    xp: '100 XP',
+                    progress: 100,
+                    status: 'completed'
+                },
+                {
+                    title: 'सर्वनाम',
+                    duration: '25 mins',
+                    xp: '130 XP',
+                    progress: 60,
+                    status: 'in-progress'
+                },
+                {
+                    title: 'क्रिया',
+                    duration: '30 mins',
+                    xp: '160 XP',
+                    progress: 0,
+                    status: 'locked'
+                }
+            ]
+        },
+        odia: {
+            icon: 'bi-chat-text',
+            title: 'ଓଡ଼ିଆ',
+            progress: 'Chapter 2 of 8 • 40% Complete',
+            currentChapter: 'ବ୍ୟାକରଣ',
+            chapters: [
+                {
+                    title: 'ସଂଜ୍ଞା',
+                    duration: '20 mins',
+                    xp: '100 XP',
+                    progress: 100,
+                    status: 'completed'
+                },
+                {
+                    title: 'ସର୍ବନାମ',
+                    duration: '25 mins',
+                    xp: '130 XP',
+                    progress: 25,
+                    status: 'in-progress'
+                },
+                {
+                    title: 'କ୍ରିୟା',
+                    duration: '30 mins',
+                    xp: '160 XP',
+                    progress: 0,
+                    status: 'locked'
+                }
+            ]
+        }
+    };
+
+    // Function to update content based on selected subject
+    function updateContent(subject) {
+        const content = subjectContent[subject];
+        if (!content) return;
+
+        // Update header
+        subjectHeader.innerHTML = `
+            <i class="bi ${content.icon}"></i>
+            ${content.title}
+        `;
+        subjectProgress.textContent = content.progress;
+
+        // Update learning path
+        const chaptersHTML = content.chapters.map((chapter, index) => `
+            <div class="chapter-card ${chapter.status === 'locked' ? 'locked' : ''}">
+                <i class="bi bi-${index + 1}-circle chapter-icon"></i>
+                <h4>${chapter.title}</h4>
+                <div class="chapter-stats">
+                    <span>${chapter.duration}</span>
+                    <span>•</span>
+                    <span>${chapter.xp}</span>
+                </div>
+                <div class="chapter-progress">
+                    <div class="progress" style="width: ${chapter.progress}%"></div>
+                </div>
+                ${chapter.status === 'locked' ? 
+                    `<div class="lock-info">
+                        <i class="bi bi-lock-fill"></i>
+                        <span>Complete previous chapter</span>
+                    </div>` :
+                    `<button class="continue-btn">${chapter.status === 'completed' ? 'Review' : 'Continue'}</button>`
+                }
+            </div>
+        `).join('');
+
+        learningPath.innerHTML = `
+            <h3>Current Chapter: ${content.currentChapter}</h3>
+            <div class="chapter-grid">
+                ${chaptersHTML}
+            </div>
+        `;
+    }
+
+    // Add click event listeners to subject buttons
+    subjectButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            subjectButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            this.classList.add('active');
+            // Update content based on selected subject
+            const subject = this.getAttribute('data-subject');
+            updateContent(subject);
+        });
+    });
+
+    // Set initial active subject (Mathematics)
+    const initialSubject = document.querySelector('[data-subject="mathematics"]');
+    if (initialSubject) {
+        initialSubject.classList.add('active');
+        updateContent('mathematics');
+    }
+});

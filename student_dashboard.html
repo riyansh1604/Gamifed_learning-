@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="student_dashboard.css">
+    <link rel="stylesheet" href="student_dashboard_animations.css">
+    <link rel="stylesheet" href="student_dashboard_modal.css">
+    <link rel="stylesheet" href="student_dashboard_certificates.css">
+    <link rel="stylesheet" href="student_dashboard_teacher_stats.css">
+    <link rel="stylesheet" href="student_dashboard_profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <script src="script_new.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span>Anvesha</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="section-header">
+                    <i class="bi bi-mortarboard"></i>
+                    <span>Classes</span>
+                </div>
+                <div class="class-cards">
+                    <div class="class-card">
+                        <div class="card-icon">
+                            <span class="number-circle">6</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="class-title">Class 6</span>
+                            <small>Middle School</small>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                        <div class="card-icon">
+                            <span class="number-circle">7</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="class-title">Class 7</span>
+                            <small>Middle School</small>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                        <div class="card-icon">
+                            <span class="number-circle">8</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="class-title">Class 8</span>
+                            <small>Middle School</small>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                        <div class="card-icon">
+                            <span class="number-circle">9</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="class-title">Class 9</span>
+                            <small>High School</small>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                        <div class="card-icon">
+                            <span class="number-circle">10</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="class-title">Class 10</span>
+                            <small>High School</small>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                        <div class="card-icon">
+                            <span class="number-circle">11</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="class-title">Class 11</span>
+                            <small>Senior Secondary</small>
+                        </div>
+                    </div>
+                    <div class="class-card">
+                        <div class="card-icon">
+                            <span class="number-circle">12</span>
+                        </div>
+                        <div class="card-content">
+                            <span class="class-title">Class 12</span>
+                            <small>Senior Secondary</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="bottom-controls">
+                <button class="logout-btn" onclick="handleLogout()">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Logout</span>
+                </button>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage(this.value)">
+                        <option value="english">English</option>
+                        <option value="hindi">हिंदी</option>
+                        <option value="odia">ଓଡ଼ିଆ</option>
+                        <option value="marathi">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <nav class="top-nav">
+                    <ul>
+                        <li class="active"><a href="#">Dashboard</a></li>
+                        <li><a href="#">My Profile</a></li>
+                        <li><a href="#">Students</a></li>
+                        <li><a href="#">Certificates</a></li>
+                    </ul>
+                    <div class="header-right">
+                        <div class="search-bar">
+                            <i class="bi bi-search"></i>
+                            <input type="text" placeholder="Search for subjects or topics...">
+                        </div>
+                        <div class="notification-container">
+                            <button class="notification-btn" id="notificationBtn">
+                                <i class="bi bi-bell"></i>
+                                <span class="notification-badge">5</span>
+                            </button>
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="notification-header">
+                                    <h3>Notifications</h3>
+                                    <button class="mark-all-read">Mark all as read</button>
+                                </div>
+                                <div class="notification-list">
+                                    <div class="notification-item unread">
+                                        <i class="bi bi-file-earmark-text notification-icon"></i>
+                                        <div class="notification-content">
+                                            <p class="notification-text">New assignment posted in Mathematics</p>
+                                            <span class="notification-time">2 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item unread">
+                                        <i class="bi bi-calendar-event notification-icon"></i>
+                                        <div class="notification-content">
+                                            <p class="notification-text">Physics test scheduled for next week</p>
+                                            <span class="notification-time">5 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item">
+                                        <i class="bi bi-star notification-icon"></i>
+                                        <div class="notification-content">
+                                            <p class="notification-text">You received an excellent grade in Chemistry</p>
+                                            <span class="notification-time">1 day ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item">
+                                        <i class="bi bi-chat-dots notification-icon"></i>
+                                        <div class="notification-content">
+                                            <p class="notification-text">New feedback on your English essay</p>
+                                            <span class="notification-time">2 days ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item">
+                                        <i class="bi bi-trophy notification-icon"></i>
+                                        <div class="notification-content">
+                                            <p class="notification-text">Achievement unlocked: Perfect Attendance!</p>
+                                            <span class="notification-time">3 days ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="notification-footer">
+                                    <a href="#">View all notifications</a>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="profile-btn">
+                            <img src="ayush.jpeg" alt="Profile" style="object-fit: cover; width: 100%; height: 100%;">
+                        </button>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Welcome Back, Ayush!</h1>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section" style="display: none;">
+                <h2>Overall Progress</h2>
+                <div class="progress-circle">
+                    <svg>
+                        <circle cx="70" cy="70" r="60"></circle>
+                        <circle cx="70" cy="70" r="60" class="progress" style="--progress: 75"></circle>
+                    </svg>
+                    <div class="progress-text">75%</div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section class="profile-section" style="display: none;">
+                <h2>My Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="ayush.jpeg" alt="Profile" style="width: 150px; height: 150px; border-radius: 75px; object-fit: cover;">
+                        </div>
+                        <div class="profile-info">
+                            <h1>Ayush Kumar</h1>
+                            <p class="role">Teacher</p>
+                            <p class="email">ayush.kumar@example.com</p>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="info-card">
+                            <h3><i class="bi bi-person"></i> Personal Information</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="label">Full Name</span>
+                                    <span class="value">Ayush Kumar</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Employee ID</span>
+                                    <span class="value">T2025001</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Join Date</span>
+                                    <span class="value">1 January 2025</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Department</span>
+                                    <span class="value">Science</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <h3><i class="bi bi-mortarboard"></i> Teaching Information</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="label">Classes</span>
+                                    <span class="value">6th, 7th, 8th</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Subjects</span>
+                                    <span class="value">Physics, Chemistry</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Total Students</span>
+                                    <span class="value">120</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teacher Stats Section -->
+            <section class="teacher-stats-section">
+                <h2>Teacher Dashboard</h2>
+                <div class="teacher-stats-grid">
+                    <div class="teacher-stat-card">
+                        <div class="stat-header">
+                            <i class="bi bi-calendar2-check"></i>
+                            <h3>Today's Classes</h3>
+                        </div>
+                        <div class="remaining-classes">
+                            <!-- Will be populated via JavaScript -->
+                        </div>
+                    </div>
+                    <div class="teacher-stat-card">
+                        <div class="stat-header">
+                            <i class="bi bi-graph-up"></i>
+                            <h3>Class Progress</h3>
+                        </div>
+                        <div class="class-progress-grid">
+                            <!-- Will be populated via JavaScript -->
+                        </div>
+                    </div>
+                    <div class="teacher-stat-card">
+                        <div class="stat-header">
+                            <i class="bi bi-book"></i>
+                            <h3>Subject Overview</h3>
+                        </div>
+                        <div class="subject-overview-list">
+                            <!-- Will be populated via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section class="students-section" style="display: none;">
+                <h2>Class Students</h2>
+                <div class="students-grid">
+                    <!-- Students will be populated via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Certificates Section -->
+            <section class="certificates-section" style="display: none;">
+                <h2>Certificates</h2>
+                <div class="certificates-grid">
+                    <!-- Certificates will be populated via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Subjects Grid -->
+            <section class="subjects-section" style="display: none;">
+                <h2>My Subjects</h2>
+                <div class="subjects-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon math">
+                            <i class="bi bi-calculator"></i>
+                        </div>
+                        <h3>Math</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 70%"></div>
+                        </div>
+                        <span class="progress-text">70%</span>
+                    </div>
+                    
+                    <div class="subject-card">
+                        <div class="subject-icon science">
+                            <i class="bi bi-flask"></i>
+                        </div>
+                        <h3>Science</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%"></div>
+                        </div>
+                        <span class="progress-text">50%</span>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon english">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h3>English</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 80%"></div>
+                        </div>
+                        <span class="progress-text">80%</span>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon history">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h3>History</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 40%"></div>
+                        </div>
+                        <span class="progress-text">40%</span>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon computer">
+                            <i class="bi bi-laptop"></i>
+                        </div>
+                        <h3>Computer Science</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%"></div>
+                        </div>
+                        <span class="progress-text">60%</span>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon art">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h3>Art</h3>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 90%"></div>
+                        </div>
+                        <span class="progress-text">90%</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Student Stats Modal -->
+    <div class="student-stats-modal" id="studentStatsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="student-profile">
+                    <div class="student-avatar-large"></div>
+                    <div class="student-info-header">
+                        <h2 class="student-name-large"></h2>
+                        <p class="student-class"></p>
+                    </div>
+                </div>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="stats-grid">
+                    <div class="stat-card attendance">
+                        <div class="stat-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Attendance</h3>
+                            <p class="stat-value attendance-value"></p>
+                        </div>
+                    </div>
+                    <div class="stat-card grade">
+                        <div class="stat-icon">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Overall Grade</h3>
+                            <p class="stat-value grade-value"></p>
+                        </div>
+                    </div>
+                    <div class="stat-card rank">
+                        <div class="stat-icon">
+                            <i class="bi bi-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Class Rank</h3>
+                            <p class="stat-value rank-value"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="subject-performance">
+                    <h3>Subject Performance</h3>
+                    <div class="subject-stats">
+                        <!-- Subject stats will be populated via JavaScript -->
+                    </div>
+                </div>
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <div class="activity-timeline">
+                        <!-- Activities will be populated via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

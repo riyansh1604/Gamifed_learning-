@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Education Gaming Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <script src="login.js" defer></script>
+    <style>
+        .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            font-family: 'Comic Neue', cursive;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 1em;
+            padding-right: 40px;
+        }
+
+        .input-group select:focus {
+            outline: none;
+            border-color: #87CEEB;
+            box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.3);
+        }
+
+        .input-group select:hover {
+            border-color: #87CEEB;
+        }
+
+        .input-group select option {
+            font-family: 'Comic Neue', cursive;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+            <div class="floating-leaf leaf1">🍁</div>
+            <div class="floating-leaf leaf2">🍂</div>
+            <div class="floating-leaf leaf3">🍁</div>
+            <div class="floating-butterfly">🦋</div>
+            <div class="floating-bird">🐦</div>
+            <div class="cloud cloud1">☁️</div>
+            <div class="cloud cloud2">☁️</div>
+            <div class="sun">🌞</div>
+            <div class="firefly"></div>
+            <div class="firefly"></div>
+            <div class="firefly"></div>
+            <div class="firefly"></div>
+            <div class="firefly"></div>
+        </div>
+        <div class="click-particles" id="click-particles"></div>
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        <div class="login-box">
+            <div class="character">
+                <div class="owl">
+                    <div class="owl-body"></div>
+                    <div class="eyes">
+                        <div class="eye left">
+                            <div class="pupil"></div>
+                        </div>
+                        <div class="eye right">
+                            <div class="pupil"></div>
+                        </div>
+                    </div>
+                    <div class="beak"></div>
+                    <div class="wings">
+                        <div class="wing left"></div>
+                        <div class="wing right"></div>
+                    </div>
+                    <div class="feet">
+                        <div class="foot left"></div>
+                        <div class="foot right"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-animation">
+                <h1>Welcome to Learning Fun!</h1>
+                <div class="mascot-message">Click anywhere to create magic! ✨</div>
+            </div>
+            <div class="auth-buttons">
+                <button type="button" class="toggle-button active" data-form="student">Student</button>
+                <button type="button" class="toggle-button" data-form="teacher">Teacher</button>
+            </div>
+            <form class="student-form visible">
+                <div class="magic-sparkles">
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="username" required>
+                    <label for="username">Your Name</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" required>
+                    <label for="password">Secret Code</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <button type="submit" class="login-button student-button">
+                    Start Adventure!
+                    <div class="button-stars"></div>
+                </button>
+                <div class="form-divider">
+                    <span>New Student?</span>
+                </div>
+                <button type="button" class="register-link-button student-register">
+                    Create Your Magical Account! 🌟
+                    <div class="sparkle-trail"></div>
+                </button>
+            </form>
+            <form class="teacher-form">
+                <div class="teacher-icon">👨‍🏫</div>
+                <div class="input-group">
+                    <input type="text" id="teacher-id" required>
+                    <label for="teacher-id">Teacher ID</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="teacher-password" required>
+                    <label for="teacher-password">Password</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <button type="submit" class="login-button teacher-button">
+                    Teacher Login
+                    <div class="button-stars"></div>
+                </button>
+                <div class="form-helper">
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <div class="form-divider">
+                    <span>New Teacher?</span>
+                </div>
+                <button type="button" class="register-link-button teacher-register">
+                    Register as Teacher 👨‍🏫
+                    <div class="sparkle-trail"></div>
+                </button>
+            </form>
+            
+            <!-- Student Registration Form -->
+            <form class="student-register-form">
+                <div class="student-icon">👨‍🎓</div>
+                <div class="input-group">
+                    <input type="text" id="student-reg-name" required>
+                    <label for="student-reg-name">Your Name</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="student-reg-school" required>
+                    <label for="student-reg-school">School Name</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <select id="student-reg-class" required>
+                        <option value="">Select your class</option>
+                        <option value="1">Class 6</option>
+                        <option value="2">Class 7</option>
+                        <option value="3">Class 8</option>
+                        <option value="4">Class 9</option>
+                        <option value="5">Class 10</option>
+                        <option value="6">Class 11</option>
+                        <option value="7">Class 12</option>
+                    </select>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="student-reg-password" required>
+                    <label for="student-reg-password">Create Password</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <button type="submit" class="login-button student-button">
+                    Join the Adventure!
+                    <div class="button-stars"></div>
+                </button>
+                <button type="button" class="back-to-login" data-form="student">
+                    ← Back to Login
+                </button>
+            </form>
+
+            <!-- Teacher Registration Form -->
+            <form class="teacher-register-form">
+                <div class="teacher-icon">👨‍🏫</div>
+                <div class="input-group">
+                    <input type="text" id="teacher-reg-name" required>
+                    <label for="teacher-reg-name">Full Name</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="teacher-reg-email" required>
+                    <label for="teacher-reg-email">Email Address</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="teacher-reg-school" required>
+                    <label for="teacher-reg-school">School Name</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="teacher-reg-subject" required>
+                    <label for="teacher-reg-subject">Subject Taught</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="teacher-reg-password" required>
+                    <label for="teacher-reg-password">Create Password</label>
+                    <div class="star-decoration"></div>
+                </div>
+                <button type="submit" class="login-button teacher-button">
+                    Complete Registration
+                    <div class="button-stars"></div>
+                </button>
+                <button type="button" class="back-to-login" data-form="teacher">
+                    ← Back to Login
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

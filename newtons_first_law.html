@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton's First Law of Motion - Video Lesson</title>
+    <script src="translations.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .video-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .video-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .video-container {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .video-player {
+            width: 100%;
+            display: block;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .video-wrapper:hover .video-controls,
+        .video-controls:hover {
+            opacity: 1;
+        }
+
+        /* Make controls visible in fullscreen */
+        .video-wrapper:fullscreen .video-controls,
+        .video-wrapper:-webkit-full-screen .video-controls,
+        .video-wrapper:-moz-full-screen .video-controls,
+        .video-wrapper:-ms-fullscreen .video-controls {
+            opacity: 1;
+        }
+
+        .control-button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            background-color: rgba(76, 175, 80, 0.8);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            font-size: 14px;
+        }
+
+        .control-button:hover {
+            background-color: rgba(76, 175, 80, 1);
+            transform: scale(1.05);
+        }
+
+        .fullscreen-btn {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .video-wrapper:hover .fullscreen-btn {
+            opacity: 1;
+        }
+
+        .video-description {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-description h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .video-description p {
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .key-points {
+            margin-top: 1.5rem;
+        }
+
+        .key-points h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .key-points ul {
+            list-style-position: inside;
+            padding-left: 1rem;
+        }
+
+        .key-points li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="video-header">
+            <a href="laws_of_motion.html" class="back-button">
+                <i class="bi bi-arrow-left"></i>
+                <span data-translate="backButton">Back to Topics</span>
+            </a>
+            <h1 class="video-title" data-translate="title">Newton's First Law of Motion</h1>
+        </div>
+
+        <div class="video-container">
+            <h2 data-translate="videoTitle" class="video-section-title">Video Lesson</h2>
+            <div class="video-wrapper" id="videoWrapper">
+                <video class="video-player" id="videoPlayer">
+                    <source src="Force.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-controls" id="videoControls">
+                    <button class="control-button" onclick="togglePlay()">
+                        <i class="bi bi-play-fill" id="playIcon"></i>
+                        <span id="playText" data-translate="videoControls.play">Play</span>
+                    </button>
+                    <button class="control-button" onclick="rewind5()">
+                        <i class="bi bi-arrow-left"></i>
+                        <span data-translate="videoControls.rewind">-5s</span>
+                    </button>
+                    <button class="control-button" onclick="forward10()">
+                        <i class="bi bi-arrow-right"></i>
+                        <span data-translate="videoControls.forward">+10s</span>
+                    </button>
+                    <button class="control-button" onclick="restart()">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        <span data-translate="videoControls.restart">Restart</span>
+                    </button>
+                </div>
+                <button class="control-button fullscreen-btn" onclick="toggleFullscreen()">
+                    <i class="bi bi-fullscreen" id="fullscreenIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <script>
+            // DOM Elements
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoWrapper = document.getElementById('videoWrapper');
+            const playIcon = document.getElementById('playIcon');
+            const playText = document.getElementById('playText');
+            const fullscreenIcon = document.getElementById('fullscreenIcon');
+            
+            // Simple function to get current language
+            function getCurrentLanguage() {
+                return localStorage.getItem('selectedLanguage') || 'en';
+            }
+
+            // Video control functions
+            function togglePlay() {
+                const texts = window.translations[getCurrentLanguage()].newtonsFirstLaw.videoControls;
+                if (videoPlayer.paused) {
+                    videoPlayer.play();
+                    playIcon.className = 'bi bi-pause-fill';
+                    playText.textContent = texts.pause;
+                } else {
+                    videoPlayer.pause();
+                    playIcon.className = 'bi bi-play-fill';
+                    playText.textContent = texts.play;
+                }
+            }
+
+            function rewind5() {
+                videoPlayer.currentTime = Math.max(0, videoPlayer.currentTime - 5);
+            }
+
+            function forward10() {
+                videoPlayer.currentTime = Math.min(videoPlayer.duration, videoPlayer.currentTime + 10);
+            }
+
+            function restart() {
+                videoPlayer.currentTime = 0;
+            }
+
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    if (videoWrapper.requestFullscreen) {
+                        videoWrapper.requestFullscreen();
+                    } else if (videoWrapper.webkitRequestFullscreen) {
+                        videoWrapper.webkitRequestFullscreen();
+                    }
+                    fullscreenIcon.className = 'bi bi-fullscreen-exit';
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                    fullscreenIcon.className = 'bi bi-fullscreen';
+                }
+            }
+
+            function updateFullscreenButton() {
+                fullscreenIcon.className = document.fullscreenElement ? 'bi bi-fullscreen-exit' : 'bi bi-fullscreen';
+            }
+
+            // Update all text content based on current language
+            function updatePageContent() {
+                console.log('Updating page content...');
+                
+                try {
+                    const lang = getCurrentLanguage();
+                    console.log('Current language:', lang);
+                    
+                    // Check if translations are loaded
+                    if (!window.translations) {
+                        console.warn('Translations not yet loaded');
+                        return;
+                    }
+                    
+                    if (!window.translations[lang]) {
+                        console.error('No translations found for language:', lang);
+                        console.log('Available languages:', Object.keys(window.translations));
+                        return;
+                    }
+                    
+                    const texts = window.translations[lang].newtonsFirstLaw;
+                    if (!texts) {
+                        console.error('newtonsFirstLaw section missing for language:', lang);
+                        return;
+                    }
+                    
+                    // Update all elements with data-translate attribute
+                    document.querySelectorAll('[data-translate]').forEach(element => {
+                        try {
+                            const translateKey = element.getAttribute('data-translate');
+                            const keys = translateKey.split('.');
+                            let value = texts;
+                            
+                            for (const key of keys) {
+                                if (!value || !value[key]) {
+                                    console.warn(`Translation missing for '${translateKey}' in language '${lang}'`);
+                                    return;
+                                }
+                                value = value[key];
+                            }
+                            
+                            if (value && typeof value === 'string') {
+                                console.log(`Updating element with key '${translateKey}' to:`, value);
+                                element.textContent = value;
+                            }
+                        } catch (err) {
+                            console.error('Error updating element:', element, err);
+                        }
+                    });
+
+                    // Update key points list
+                    const keyPointsList = document.getElementById('keyPointsList');
+                    if (keyPointsList) {
+                        if (texts.keyPoints && Array.isArray(texts.keyPoints.points)) {
+                            console.log('Updating key points list');
+                            keyPointsList.innerHTML = '';
+                            texts.keyPoints.points.forEach((point, index) => {
+                                if (typeof point === 'string') {
+                                    const li = document.createElement('li');
+                                    li.textContent = point;
+                                    keyPointsList.appendChild(li);
+                                } else {
+                                    console.warn(`Invalid key point at index ${index}:`, point);
+                                }
+                            });
+                        } else {
+                            console.warn('Key points missing or invalid for language:', lang);
+                        }
+                    }
+
+                    // Update video controls text
+                    if (texts.videoControls) {
+                        const controls = texts.videoControls;
+                        if (controls.play && controls.pause) {
+                            playText.textContent = videoPlayer.paused ? controls.play : controls.pause;
+                        } else {
+                            console.warn('Video control translations missing for language:', lang);
+                        }
+                    }
+                    
+                    console.log('Page content update complete');
+                } catch (err) {
+                    console.error('Error updating page content:', err);
+                }
+            }
+
+            // Update page content with new language
+            function updatePageContent(lang) {
+                try {
+                    // Validate inputs
+                    if (!lang || !window.translations || !window.translations[lang]) {
+                        console.error('Invalid language or translations not loaded');
+                        return;
+                    }
+
+                    const texts = window.translations[lang]?.newtonsFirstLaw;
+                    if (!texts) {
+                        console.error('Missing translations for newtonsFirstLaw section');
+                        return;
+                    }
+
+                    // Update document language
+                    document.documentElement.lang = lang;
+                    
+                    // Update all elements with data-translate attribute
+                    document.querySelectorAll('[data-translate]').forEach(element => {
+                        try {
+                            const translateKey = element.getAttribute('data-translate');
+                            const keys = translateKey.split('.');
+                            let value = texts;
+                            
+                            for (const key of keys) {
+                                value = value?.[key];
+                                if (!value) break;
+                            }
+                            
+                            if (value && typeof value === 'string') {
+                                element.textContent = value;
+                            }
+                        } catch (err) {
+                            console.warn('Error updating element translation:', err);
+                        }
+                    });
+
+                    // Update key points list
+                    const keyPointsList = document.getElementById('keyPointsList');
+                    if (keyPointsList && texts.keyPoints?.points) {
+                        keyPointsList.innerHTML = '';
+                        texts.keyPoints.points.forEach(point => {
+                            if (typeof point === 'string') {
+                                const li = document.createElement('li');
+                                li.textContent = point;
+                                keyPointsList.appendChild(li);
+                            }
+                        });
+                    }
+
+                    // Update video controls text
+                    if (texts.videoControls) {
+                        playText.textContent = videoPlayer.paused ? 
+                            texts.videoControls.play : 
+                            texts.videoControls.pause;
+                    }
+                } catch (err) {
+                    console.error('Error updating page content:', err);
+                }
+            }
+
+            // Event Listeners
+            document.addEventListener('DOMContentLoaded', () => {
+                // Function to check and load translations
+                function checkAndLoadTranslations() {
+                    if (window.translations) {
+                        const storedLang = localStorage.getItem('selectedLanguage') || 'en';
+                        updatePageContent(storedLang);
+                    } else {
+                        // Wait for translations to load
+                        setTimeout(checkAndLoadTranslations, 100);
+                    }
+                }
+
+                // Start checking for translations
+                checkAndLoadTranslations();
+
+                // Listen for language changes in localStorage
+                window.addEventListener('storage', (e) => {
+                    if (e.key === 'selectedLanguage' && window.translations) {
+                        const newLang = e.newValue || 'en';
+                        console.log('Language changed to:', newLang);
+                        updatePageContent(newLang);
+                    }
+                });
+
+                // Periodically check for language changes
+                const updateInterval = setInterval(() => {
+                    if (window.translations) {
+                        const storedLang = localStorage.getItem('selectedLanguage') || 'en';
+                        if (storedLang !== document.documentElement.lang) {
+                            console.log('Language sync:', storedLang);
+                            updatePageContent(storedLang);
+                        }
+                    }
+                }, 500);
+
+                // Clean up on page unload
+                window.addEventListener('unload', () => {
+                    clearInterval(updateInterval);
+                });
+            });
+
+            // Fullscreen change events
+            document.addEventListener('fullscreenchange', updateFullscreenButton);
+            document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+
+            // Keyboard controls
+            document.addEventListener('keydown', function(e) {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    togglePlay();
+                } else if (e.code === 'ArrowLeft') {
+                    e.preventDefault();
+                    rewind5();
+                } else if (e.code === 'ArrowRight') {
+                    e.preventDefault();
+                    forward10();
+                }
+            });
+        </script>
+
+        <div class="video-description">
+            <h2 data-translate="aboutLesson.title">About This Lesson</h2>
+            <p data-translate="aboutLesson.description">This video explains Newton's First Law of Motion, also known as the Law of Inertia. It is one of the fundamental principles of classical mechanics and forms the foundation for understanding motion in physics.</p>
+
+            <div class="key-points">
+                <h3 data-translate="keyPoints.title">Key Points Covered:</h3>
+                <ul id="keyPointsList">
+                    <!-- Key points will be populated by JavaScript -->
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
